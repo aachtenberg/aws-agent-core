@@ -71,3 +71,4 @@ The options behind each are in [challenges.md](challenges.md).
 | [challenges.md](challenges.md) | Each challenge: what happens today, why it breaks when hosted, and the answer |
 | [deployment.md](deployment.md) | The adapter, building without Docker, and the snapshot in S3 |
 | [blockers.md](blockers.md) | One page on the access and credential blockers, written to paste into a wiki |
+| [alternatives.md](alternatives.md) | Why not Copilot Studio or the ServiceNow agent, and how they could sit in front |

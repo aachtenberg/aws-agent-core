@@ -48,6 +48,18 @@ This is the only item with no agreed path. Any of these removes the blocker:
 - Item 4 is needed before more than one person uses it.
 - ServiceNow lookups and the Change impact view stay unavailable in the hosted version until item 1 is resolved. The laptop version keeps working as it does today.
 
+## Why not an existing approved platform?
+
+A Copilot agent or the ServiceNow vendor agent would each remove one or two of these items, but not all of them:
+
+- Both still need the Dynatrace service token (item 2).
+- Neither can hold the agent's own service graph and analysis code, so those still need hosting (item 3).
+- The ServiceNow agent removes item 1. Copilot removes item 4.
+
+- Both reach outside tools mainly through MCP, which is not approved for use yet. This agent needs no MCP, because its tools run inside it.
+
+Once MCP is approved, either one can sit in front of the hosted agent as the approved way in. The comparison is in [alternatives.md](alternatives.md).
+
 ## Requests to raise
 
 1. **ServiceNow platform team and Security:** which of options A, B or C is acceptable? This has the longest lead time.
