@@ -50,15 +50,14 @@ This is the only item with no agreed path. Any of these removes the blocker:
 
 ## Why not an existing approved platform?
 
-A Copilot agent or the ServiceNow vendor agent would each remove one or two of these items, but not all of them:
+A Copilot agent or the ServiceNow vendor agent would each remove one item above, and keep the rest:
 
-- Both still need the Dynatrace service token (item 2).
-- Neither can hold the agent's own service graph and analysis code, so those still need hosting (item 3).
-- The ServiceNow agent removes item 1. Copilot removes item 4.
+| | Removes | Still needs |
+|---|---|---|
+| ServiceNow agent | Item 1 | Items 2, 3 and 5, a rebuild of the agent, and MCP |
+| Copilot agent | Item 4 | Items 1, 2, 3 and 5, a rebuild of the agent, and MCP |
 
-- Both reach outside tools mainly through MCP, which is not approved for use yet. This agent needs no MCP, because its tools run inside it.
-
-Once MCP is approved, either one can sit in front of the hosted agent as the approved way in. The comparison is in [alternatives.md](alternatives.md).
+MCP isn't approved for use yet. This agent doesn't need it. More in [alternatives.md](alternatives.md).
 
 ## Requests to raise
 
