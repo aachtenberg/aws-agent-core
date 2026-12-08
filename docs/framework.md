@@ -6,64 +6,13 @@ Lantern is Contoso's SRE triage agent. Today each engineer runs it on their own 
 
 ## Today
 
-```mermaid
-flowchart LR
-    subgraph laptop["Engineer's Windows laptop, on the corporate network"]
-        browser(["Browser"]) --> ui["Flask web app<br/>127.0.0.1:5057"]
-        ui --> agent["Triage agent<br/>Bedrock Converse tool loop<br/>about 34 read-only tools"]
-        state[("Chat history, settings<br/>SQLite file")] --- ui
-        data[("Graph file<br/>DuckDB index")] --- agent
-    end
-
-    subgraph outside["Systems it calls"]
-        snow["ServiceNow"]
-        dt["Dynatrace"]
-        bedrock["Amazon Bedrock<br/>model + guardrail"]
-    end
-
-    agent -- "engineer's browser session" --> snow
-    agent -- "engineer's personal token" --> dt
-    agent -- "engineer's AWS keys" --> bedrock
-
-    classDef personal fill:#fde9c8,stroke:#b26a00,color:#1a1a1a
-    classDef local fill:#e8eaed,stroke:#5f6368,color:#1a1a1a
-    class snow,dt,bedrock personal
-    class data,state local
-```
+![Today: the agent on the engineer's laptop, using the engineer's own logins](diagrams/framework-today.svg)
 
 Every arrow leaving the laptop uses the engineer's own login. Everything in grey is a file on that laptop.
 
 ## Target
 
-```mermaid
-flowchart LR
-    user(["Engineer's browser"]) -- "corporate SSO" --> ui
-
-    subgraph aws["AWS account"]
-        ddb[("DynamoDB<br/>chat history, settings<br/>per user")] --- ui
-        ui["UI tier<br/>Flask on Fargate<br/>or App Runner"] -- "InvokeAgentRuntime<br/>streamed events" --> rt
-        s3[("S3<br/>graph + DuckDB<br/>snapshot")] --- rt
-        secrets["Secrets Manager<br/>Dynatrace token"] --- rt
-        rt["AgentCore Runtime<br/>agentcore_entrypoint.py<br/>runs the same agent loop"]
-    end
-
-    subgraph outside["Systems it calls"]
-        bedrock["Amazon Bedrock<br/>model + guardrail"]
-        dt["Dynatrace"]
-        snow["ServiceNow"]
-    end
-
-    rt -- "service role" --> bedrock
-    rt -- "service token" --> dt
-    rt -. "as the user<br/>(open decision)" .-> snow
-
-    classDef service fill:#d7f0dd,stroke:#1e7b34,color:#1a1a1a
-    classDef open fill:#fbd5d5,stroke:#b3261e,color:#1a1a1a
-    classDef store fill:#dbe7fb,stroke:#1a56b0,color:#1a1a1a
-    class dt,bedrock,secrets service
-    class snow open
-    class ddb,s3 store
-```
+![Target: UI tier and AgentCore Runtime in AWS, with service-owned logins](diagrams/framework-target.svg)
 
 - **Two tiers.** AgentCore Runtime can't serve web pages; it only answers API calls. So the Flask UI stays as a thin front end and owns everything tied to a user: sign-in, chat history, settings and downloads.
 - **The runtime keeps nothing between requests.** Each call brings the question and the chat history with it.

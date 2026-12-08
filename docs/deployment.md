@@ -6,12 +6,7 @@ Overview: [framework.md](framework.md).
 
 A new file placed next to `agent_triage.py`. No existing file changes. It has 20 passing tests.
 
-```mermaid
-flowchart LR
-    call["POST /invocations"] --> adapter["agentcore_entrypoint.py<br/>checks limits, prepares data"]
-    adapter --> loop["agent_triage.run_stream()<br/>unchanged"]
-    loop -- "events, passed through" --> out["SSE stream to the caller"]
-```
+![A request goes through the adapter to the unchanged agent loop, and events stream back](diagrams/adapter-flow.svg)
 
 **Requests**
 
