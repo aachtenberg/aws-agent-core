@@ -1,0 +1,21 @@
+flowchart LR
+    user(["Engineer's browser"]) -- "(4) corporate SSO sign-in" --> agent
+
+    subgraph aws["Hosted in AWS"]
+        agent["Hosted triage agent"]
+    end
+
+    subgraph outside["Systems it calls - (5) must accept the service's network address"]
+        snow["ServiceNow<br/>BLOCKER"]
+        dt["Dynatrace"]
+        bedrock["AWS Bedrock<br/>the AI model"]
+    end
+
+    agent -. "(1) no approved method yet" .-> snow
+    agent -- "(2) service token" --> dt
+    agent -- "(3) service role" --> bedrock
+
+    classDef service fill:#d7f0dd,stroke:#1e7b34,color:#1a1a1a
+    classDef open fill:#fbd5d5,stroke:#b3261e,color:#1a1a1a
+    class dt,bedrock service
+    class snow open

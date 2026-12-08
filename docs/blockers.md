@@ -10,41 +10,13 @@ Owners and statuses below are starting points. Edit them to match your organisat
 
 ## Today: everything rides on the engineer's own logins
 
-```
-  Engineer's laptop (on the corporate network)
- +--------------------------------------------+
- |  Triage agent                              |
- |     |                                      |
- |     +-- engineer's browser SSO session ----------->  ServiceNow
- |     |                                      |
- |     +-- engineer's personal token (file) --------->  Dynatrace
- |     |                                      |
- |     +-- engineer's personal AWS keys ------------->  AWS Bedrock (the AI model)
- |                                            |
- +--------------------------------------------+
-```
+![Today: the agent uses the engineer's own logins](diagrams/blockers-today.svg)
 
 ## Hosted: each login needs a replacement
 
 The numbers match the table below.
 
-```
-  Engineer's browser
-        |
-        |  (4) corporate SSO sign-in
-        v
- +--------------------------------------------+
- |  Hosted triage agent (in AWS)              |
- |     |                                      |
- |     +-- (1) no approved method yet --------------->  ServiceNow    <-- BLOCKER
- |     |                                      |
- |     +-- (2) service token ------------------------>  Dynatrace
- |     |                                      |
- |     +-- (3) service role ------------------------->  AWS Bedrock (the AI model)
- |                                            |
- +--------------------------------------------+
-        (5) ServiceNow and Dynatrace must accept calls from the service's network address
-```
+![Hosted: each login needs a replacement; ServiceNow is the blocker](diagrams/blockers-hosted.svg)
 
 ## Where each login comes from today, and what replaces it
 
@@ -68,12 +40,7 @@ This is the only item with no agreed path. Any of these removes the blocker:
 
 ## What unlocks what
 
-```
- (2) Dynatrace service token --+
- (3) AWS account and role -----+-->  Hosted agent      -->  Shared by the team  -->  Same features as
- (5) Network check ------------+     without ServiceNow     needs (4) SSO sign-in    the laptop version
-                                                                                     needs (1) ServiceNow
-```
+![What unlocks what](diagrams/blockers-unlocks.svg)
 
 ## What is not blocked
 
