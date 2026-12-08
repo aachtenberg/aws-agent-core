@@ -4,7 +4,9 @@ Lantern is Contoso's SRE triage agent: a Flask app that each engineer runs on a 
 
 | Path | What |
 |---|---|
-| **`docs/framework.md`** | **Start here.** Current shape, the challenge, the target shape, building without Docker, phases, and the decisions still open. |
+| **`docs/framework.md`** | **Start here.** Today and target diagrams, what has to change, phases and open decisions. |
+| `docs/challenges.md` | Each challenge in detail: what happens today, why it breaks when hosted, and the answer. |
+| `docs/deployment.md` | The adapter, building without Docker, and the snapshot in S3. |
 | `docs/blockers.md` | One-page summary of the access and credential blockers, written to paste into a wiki and edit. |
 | `graph/agentcore_entrypoint.py` | **New file** that goes in the application repo's `graph/` folder next to `agent_triage.py`. It runs `agent_triage.run_stream()` unchanged inside AgentCore Runtime and passes its SSE events through. |
 | `main.py` | Entry point for zip deployment. It runs the file above. |

@@ -1,5 +1,5 @@
 # AgentCore Runtime dependencies (Linux arm64). Pin exact versions before production.
-# Install for arm64 from any OS (see docs/framework.md, section 6):
+# Install for arm64 from any OS (see docs/deployment.md):
 #   uv pip install --python-platform aarch64-manylinux_2_28 --python-version 3.12 \
 #     --only-binary=:all: --target=build/pkg -r graph/requirements-agentcore.txt
 
