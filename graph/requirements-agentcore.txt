@@ -1,0 +1,21 @@
+# AgentCore Runtime dependencies (Linux arm64). Pin exact versions before production.
+# Install for arm64 from any OS (see docs/framework.md, section 6):
+#   uv pip install --python-platform aarch64-manylinux_2_28 --python-version 3.12 \
+#     --only-binary=:all: --target=build/pkg -r graph/requirements-agentcore.txt
+
+# Published as source only (pure Python), so it may be built even in a wheels-only install.
+--no-binary red-black-tree-mod
+
+bedrock-agentcore
+boto3
+requests                 # also all that the bundled snowq (tools/snow-query/src) needs
+ladybug==0.17.1          # arm64 wheel is manylinux_2_28 only (no manylinux2014). Must match the version that built the graph.
+duckdb                   # pin to the version that built operational-index.duckdb, or newer
+matplotlib
+fpdf2                    # TODO: confirm fpdf vs fpdf2 (agent_triage imports `from fpdf import FPDF`)
+extract-msg>=0.48,<1.0   # Outlook .msg attachments. Pulls in red-black-tree-mod.
+                         # TODO: drop both if nothing the runtime imports needs attachment_parsers.py
+python-dotenv
+# TODO: whatever attachment_parsers.py imports for xlsx/xls/docx/doc (openpyxl, xlrd, python-docx ?)
+# TODO: everything in requirements-observability.txt that llm_observability.py imports
+# Not needed in the runtime: flask, playwright

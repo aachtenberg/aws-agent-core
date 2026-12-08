@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+out/
+.env
+*.duckdb
+
+# Working notes on the private application. Review before publishing any of it.
+docs/discovery/

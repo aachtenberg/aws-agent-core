@@ -1,0 +1,11 @@
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.sessions
+**/*.old
+**/.env
+**/.config
+out/
+build/
+tests/
+docs/

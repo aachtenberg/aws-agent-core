@@ -1,0 +1,39 @@
+# AgentCore Runtime image for the triage agent (container route).
+# Zip deployment needs no image: see docs/framework.md, section 6.
+# Build from the application repo root, in CI or AWS CodeBuild:
+#   docker buildx build --platform linux/arm64 -f graph/Dockerfile.agentcore -t lantern-agent .
+FROM --platform=linux/arm64 python:3.12-slim
+
+# PYTHONNOUSERSITE and HOME=/tmp: no directory the agent user can write to is on Python's import path.
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONNOUSERSITE=1 \
+    DOCKER_CONTAINER=1 \
+    HOME=/tmp \
+    MPLCONFIGDIR=/tmp/matplotlib
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY graph/requirements-agentcore.txt graph/
+RUN pip install --no-cache-dir -r graph/requirements-agentcore.txt
+
+# Paths the code resolves relative to the repo root:
+#   knowledge-base/dql-reference/      search_dql_docs
+#   tools/snow-query/src               bundled snowq (servicenow_tools)
+#   graph/                             the agent, its tools and agentcore_entrypoint.py
+# The graph file and knowledge-base/duckdb/operational-index.duckdb are either in the build
+# context (then they ride along here) or fetched from S3 on the first request
+# (TRIAGE_SNAPSHOT_S3_URI).
+COPY knowledge-base/ knowledge-base/
+COPY tools/snow-query/src/ tools/snow-query/src/
+COPY graph/ graph/
+
+# Code stays owned by root. The agent user can write only to /app/out (_maybe_save_last_answer) and /tmp.
+RUN useradd --no-create-home --uid 1000 agent && mkdir -p /app/out && chown agent /app/out
+USER agent
+
+EXPOSE 8080
+CMD ["python", "graph/agentcore_entrypoint.py"]
