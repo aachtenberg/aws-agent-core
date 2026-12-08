@@ -5,6 +5,7 @@ Lantern is Contoso's SRE triage agent: a Flask app that each engineer runs on a 
 | Path | What |
 |---|---|
 | **`docs/framework.md`** | **Start here.** Today and target diagrams, what has to change, phases and open decisions. |
+| `docs/overview.md` | What the agent does, on one page. |
 | `docs/challenges.md` | Each challenge in detail: what happens today, why it breaks when hosted, and the answer. |
 | `docs/deployment.md` | The adapter, building without Docker, and the snapshot in S3. |
 | `docs/blockers.md` | One-page summary of the access and credential blockers, written to paste into a wiki and edit. |
